@@ -68,7 +68,7 @@ def build_payload(zone_ok, zone_lock, zone_clear):
     for zid in (zone_lock or []):
         cmds.append(f"ZONE_LOCK=0x{int(zid, 0):08x}")
     if zone_clear:
-        cmds.append("ZONE_CLEAR")
+        cmds.append("ZONE_CLEAR=1")  # the module only parses NAME=VALUE entries
     if not cmds:
         print("ERROR: no commands specified"); sys.exit(1)
     payload = "\x00".join(cmds).encode('ascii')
